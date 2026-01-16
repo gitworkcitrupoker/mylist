@@ -1,0 +1,1185 @@
+[{
+    "type": "pull_request",
+    "pr_number": 4834,
+    "title": "Implement logical assignment operators",
+    "author": "rerobika",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4834",
+    "created_at": "2021-11-24T11:36:26Z",
+    "merged_at": "2021-11-30T09:44:28Z",
+    "merge_info": {
+      "merge_commit_sha": "d69ac0e070a97babb4b8e4c116db765f47c3eb02",
+      "merge_commit_message": "Implement logical assignment operators (#4834)\n\nJerryScript-DCO-1.0-Signed-off-by: Robert Fancsik robert.fancsik@h-lab.eu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/d69ac0e070a97babb4b8e4c116db765f47c3eb02",
+      "first_parent": "70e275e92f0511570d3d7fb1ea76006427dda781",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Robert Fancsik",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "d69ac0e070a97babb4b8e4c116db765f47c3eb02"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 656,
+        "deletions": 222,
+        "total_changes": 878,
+        "changed_files": 9,
+        "files_list": [
+          "jerry-core/parser/js/byte-code.c",
+          "jerry-core/parser/js/byte-code.h",
+          "jerry-core/parser/js/js-lexer.c",
+          "jerry-core/parser/js/js-lexer.h",
+          "jerry-core/parser/js/js-parser-expr.c",
+          "jerry-core/vm/vm.c",
+          "jerry-core/vm/vm.h",
+          "tests/jerry/es.next/logical-assignment.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 2,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 31.5,
+        "human_complexity_score": 58.0,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "vm",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "language_parser_complexity",
+        "virtual_machine_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "JerryScript-DCO-1.0-Signed-off-by: Robert Fancsik robert.fancsik@h-lab.eu\r"
+  },{
+    "type": "pull_request",
+    "pr_number": 4211,
+    "title": "Fix heap buffer overflow in Array.prototype.copyWithin",
+    "author": "ossy-szeged",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4211",
+    "created_at": "2020-09-23T08:14:32Z",
+    "merged_at": "2020-09-25T13:06:30Z",
+    "merge_info": {
+      "merge_commit_sha": "de38764e889ae6624fa09ef09efea55c6670e325",
+      "merge_commit_message": "Fix heap buffer overflow in Array.prototype.copyWithin (#4211)\n\n2nd and 3rd argument evaluation of Array.prototype.copyWithin can change\r\nthe length of the array as a side-effect. But ES11 spec says that the\r\nalgorithm should use the original length. In this case it could happen\r\nthat the underlying buffer should be extended.\r\n\r\nFixes #4204\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Csaba Osztrogonác csaba.osztrogonac@h-lab.eu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/de38764e889ae6624fa09ef09efea55c6670e325",
+      "first_parent": "bc64957d1999a1db6d669e49f7ec00a6f3b5d9d6",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Csaba Osztrogonác",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "de38764e889ae6624fa09ef09efea55c6670e325"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 24,
+        "deletions": 14,
+        "total_changes": 38,
+        "changed_files": 4,
+        "files_list": [
+          "jerry-core/ecma/builtin-objects/ecma-builtin-array-prototype.c",
+          "tests/jerry/es.next/array-prototype-copywithin.js",
+          "tests/jerry/es.next/regression-test-issue-4146.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 3,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 11.3,
+        "human_complexity_score": 8.5,
+        "human_complexity_level": "very_easy"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "memory",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "medium_change",
+        "multiple_files",
+        "domain_complexity:js",
+        "memory_management_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "2nd and 3rd argument evaluation of Array.prototype.copyWithin can change\r\nthe length of the array as a side-effect. But ES11 spec says that the\r\nalgorithm should use the original length. In this case "
+  },{
+    "type": "pull_request",
+    "pr_number": 4653,
+    "title": "Update TypedArray internals methods",
+    "author": "kisbg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4653",
+    "created_at": "2021-04-14T11:21:18Z",
+    "merged_at": "2021-04-27T07:45:26Z",
+    "merge_info": {
+      "merge_commit_sha": "a58884c1692226014ced58e540da543bf45bb80d",
+      "merge_commit_message": "Update TypedArray internals methods (#4653)\n\nreleated test262 test-cases has been removed from the skip list.\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: bence gabor kis kisbg@inf.u-szeged.hu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/a58884c1692226014ced58e540da543bf45bb80d",
+      "first_parent": "823a8b128d4c5424b7462ec10b810b6b126c1e12",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "kisbg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "a58884c1692226014ced58e540da543bf45bb80d"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 278,
+        "deletions": 266,
+        "total_changes": 544,
+        "changed_files": 9,
+        "files_list": [
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray.c",
+          "jerry-core/ecma/operations/ecma-dataview-object.c",
+          "jerry-core/ecma/operations/ecma-objects.c",
+          "jerry-core/ecma/operations/ecma-typedarray-object.c",
+          "jerry-core/ecma/operations/ecma-typedarray-object.h",
+          "tests/jerry/es.next/typedarray-put.js",
+          "tests/test262-esnext-excludelist.xml",
+          "tests/unit-core/test-typedarray.c"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 8,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 3,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 44.1,
+        "human_complexity_score": 41.5,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "js",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "releated test262 test-cases has been removed from the skip list.\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: bence gabor kis kisbg@inf.u-szeged.hu\r"
+  }, {
+    "type": "pull_request",
+    "pr_number": 4555,
+    "title": "Introduce generic backtrace capturing",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4555",
+    "created_at": "2021-01-30T10:26:41Z",
+    "merged_at": "2021-02-04T15:34:00Z",
+    "merge_info": {
+      "merge_commit_sha": "3623ac789d538485154d700948bd09653eb3e79b",
+      "merge_commit_message": "Introduce generic backtrace capturing (#4555)\n\nRemove jerry_get_backtrace_from function\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/3623ac789d538485154d700948bd09653eb3e79b",
+      "first_parent": "feb2855f0cb2c44c22e85af85d4e971404d9c7c3",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "3623ac789d538485154d700948bd09653eb3e79b"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 672,
+        "deletions": 296,
+        "total_changes": 968,
+        "changed_files": 8,
+        "files_list": [
+          "docs/02.API-REFERENCE.md",
+          "jerry-core/api/jerry.c",
+          "jerry-core/ecma/operations/ecma-exceptions.c",
+          "jerry-core/include/jerryscript-core.h",
+          "jerry-core/vm/vm-defines.h",
+          "jerry-core/vm/vm-utils.c",
+          "jerry-core/vm/vm.h",
+          "tests/unit-core/test-backtrace.c"
+        ]
+      },
+      "collaboration": {
+        "comments": 1,
+        "review_comments": 8,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 1,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 37.8,
+        "human_complexity_score": 61.0,
+        "human_complexity_level": "difficult"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "memory",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:ecma",
+        "virtual_machine_complexity",
+        "memory_management_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "Remove jerry_get_backtrace_from function"
+  }, {
+    "type": "pull_request",
+    "pr_number": 4454,
+    "title": "Implement jerry_get_backtrace_from API function",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4454",
+    "created_at": "2021-01-12T12:36:20Z",
+    "merged_at": "2021-01-12T18:52:06Z",
+    "merge_info": {
+      "merge_commit_sha": "3193e6d0dcd5459319bc3d50b7529ec17345a4b3",
+      "merge_commit_message": "Implement jerry_get_backtrace_from API function (#4454)\n\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/3193e6d0dcd5459319bc3d50b7529ec17345a4b3",
+      "first_parent": "c46f4c3e404c38effc642842a07b8f145f777fea",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "3193e6d0dcd5459319bc3d50b7529ec17345a4b3"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 313,
+        "deletions": 6,
+        "total_changes": 319,
+        "changed_files": 7,
+        "files_list": [
+          "docs/02.API-REFERENCE.md",
+          "jerry-core/api/jerry.c",
+          "jerry-core/ecma/operations/ecma-exceptions.c",
+          "jerry-core/include/jerryscript-core.h",
+          "jerry-core/vm/vm-utils.c",
+          "jerry-core/vm/vm.h",
+          "tests/unit-core/test-backtrace.c"
+        ]
+      },
+      "collaboration": {
+        "comments": 2,
+        "review_comments": 3,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 1,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 26.5,
+        "human_complexity_score": 27.0,
+        "human_complexity_level": "easy"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "memory",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:ecma",
+        "virtual_machine_complexity",
+        "memory_management_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": ""
+  }, {
+    "type": "pull_request",
+    "pr_number": 4245,
+    "title": "Implement from and to property descriptor API function",
+    "author": "kisbg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4245",
+    "created_at": "2020-09-29T08:49:10Z",
+    "merged_at": "2020-11-03T13:27:27Z",
+    "merge_info": {
+      "merge_commit_sha": "b2084e0a02b04f9e60975d8c96b4b631c8d1b696",
+      "merge_commit_message": "Implement from and to property descriptor API function (#4245)\n\nAlso added two new helper method:\r\necma_property_descriptor -> jerry_property_descriptor converter method\r\njerry_property_descriptor -> ecma_property_descriptor converter method\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: bence gabor kis kisbg@inf.u-szeged.hu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/b2084e0a02b04f9e60975d8c96b4b631c8d1b696",
+      "first_parent": "d0e385f9ebe51ade7e3e619a00d45b3a7d1c0027",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "kisbg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "b2084e0a02b04f9e60975d8c96b4b631c8d1b696"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 409,
+        "deletions": 22,
+        "total_changes": 431,
+        "changed_files": 5,
+        "files_list": [
+          "docs/02.API-REFERENCE.md",
+          "jerry-core/api/jerry.c",
+          "jerry-core/include/jerryscript-core.h",
+          "tests/unit-core/test-from-property-descriptor.c",
+          "tests/unit-core/test-to-property-descriptor.c"
+        ]
+      },
+      "collaboration": {
+        "comments": 1,
+        "review_comments": 33,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 2,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 37.0,
+        "human_complexity_score": 30.0,
+        "human_complexity_level": "easy"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "memory",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "multiple_files",
+        "domain_complexity:ecma",
+        "memory_management_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "Also added two new helper method:\r\necma_property_descriptor -> jerry_property_descriptor converter method\r\njerry_property_descriptor -> ecma_property_descriptor converter method\r\n\r\nJerryScript-DCO-1.0"
+  },{
+    "type": "pull_request",
+    "pr_number": 4151,
+    "title": "Implement BigInt64 and BigUint64 typedArrays",
+    "author": "szilagyiadam",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4151",
+    "created_at": "2020-08-18T06:34:09Z",
+    "merged_at": "2020-08-24T16:03:12Z",
+    "merge_info": {
+      "merge_commit_sha": "85981457e60c75afeb678a514f00995c7c93ab5b",
+      "merge_commit_message": "Implement BigInt64 and BigUint64 typedArrays (#4151)\n\nAlso implemented ToBigInt conversion method based on ECMA-262 v11, 7.1.13\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Adam Szilagyi aszilagy@inf.u-szeged.hu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/85981457e60c75afeb678a514f00995c7c93ab5b",
+      "first_parent": "55b6b1aed7aa3437b7bd315a492d067f6423806e",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Szilagyi Adam",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "85981457e60c75afeb678a514f00995c7c93ab5b"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 1025,
+        "deletions": 730,
+        "total_changes": 1755,
+        "changed_files": 29,
+        "files_list": [
+          "jerry-core/ecma/base/ecma-globals.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-array-prototype.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-global.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtins.inc.h",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-bigint64array-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-bigint64array-prototype.inc.h",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-bigint64array.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-bigint64array.inc.h",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-biguint64array-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-biguint64array-prototype.inc.h",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-biguint64array.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-biguint64array.inc.h",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray.c",
+          "jerry-core/ecma/operations/ecma-container-object.c",
+          "jerry-core/ecma/operations/ecma-conversion.c",
+          "jerry-core/ecma/operations/ecma-conversion.h",
+          "jerry-core/ecma/operations/ecma-dataview-object.c",
+          "jerry-core/ecma/operations/ecma-objects.c",
+          "jerry-core/ecma/operations/ecma-typedarray-object.c",
+          "jerry-core/ecma/operations/ecma-typedarray-object.h",
+          "jerry-core/lit/lit-magic-strings.inc.h",
+          "jerry-core/lit/lit-magic-strings.ini",
+          "tests/jerry/es.next/regression-test-issue-2143.js",
+          "tests/jerry/es.next/typedArray-fill.js",
+          "tests/jerry/es.next/typedArray-find-index.js",
+          "tests/jerry/es.next/typedarray-prototype-copy-within.js",
+          "tests/jerry/es.next/typedarray-prototype-entires.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 1,
+        "review_comments": 37,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 6,
+        "is_self_contained": false
+      },
+      "effort": {
+        "estimated_hours": 117.6,
+        "human_complexity_score": 81.0,
+        "human_complexity_level": "very_difficult"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "js",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "Also implemented ToBigInt conversion method based on ECMA-262 v11, 7.1.13\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Adam Szilagyi aszilagy@inf.u-szeged.hu\r\n\r"
+  }, {
+    "type": "pull_request",
+    "pr_number": 4140,
+    "title": "Detect assignment pattern for for-in/of",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4140",
+    "created_at": "2020-08-13T11:22:30Z",
+    "merged_at": "2020-08-24T12:47:11Z",
+    "merge_info": {
+      "merge_commit_sha": "84bc1e03fbed8ffc7296e774a40132d82bf8b0cf",
+      "merge_commit_message": "Detect assignment pattern for for-in/of (#4140)\n\nFurthermore do not allow default value for rest parameter\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/84bc1e03fbed8ffc7296e774a40132d82bf8b0cf",
+      "first_parent": "5b3f01af9d3c134b90eaeefe1fb8a05e0a6c1464",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "84bc1e03fbed8ffc7296e774a40132d82bf8b0cf"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 122,
+        "deletions": 445,
+        "total_changes": 567,
+        "changed_files": 10,
+        "files_list": [
+          "jerry-core/parser/js/js-parser-expr.c",
+          "jerry-core/parser/js/js-parser-statm.c",
+          "jerry-core/parser/js/js-scanner-internal.h",
+          "jerry-core/parser/js/js-scanner-util.c",
+          "jerry-core/parser/js/js-scanner.c",
+          "jerry-core/parser/js/js-scanner.h",
+          "tests/jerry/es.next/array-pattern.js",
+          "tests/jerry/es.next/for-pattern.js",
+          "tests/test262-es6-excludelist.xml",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 2,
+        "review_comments": 2,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 4,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 31.5,
+        "human_complexity_score": 44.0,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "parser",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "language_parser_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": ""
+  },{
+    "type": "pull_request",
+    "pr_number": 4116,
+    "title": "Implement unary operators: bitwise not, pre/post increment/decrement",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4116",
+    "created_at": "2020-08-07T10:51:40Z",
+    "merged_at": "2020-08-10T20:38:34Z",
+    "merge_info": {
+      "merge_commit_sha": "39fe04814eab529a9a064502e248627b26a70075",
+      "merge_commit_message": "Implement unary operators: bitwise not, pre/post increment/decrement (#4116)\n\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/39fe04814eab529a9a064502e248627b26a70075",
+      "first_parent": "43a82cddb9a2f0948c526f883c1dc80a1852f6f8",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "39fe04814eab529a9a064502e248627b26a70075"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 519,
+        "deletions": 110,
+        "total_changes": 629,
+        "changed_files": 11,
+        "files_list": [
+          "jerry-core/ecma/operations/ecma-big-uint.c",
+          "jerry-core/ecma/operations/ecma-big-uint.h",
+          "jerry-core/ecma/operations/ecma-bigint.c",
+          "jerry-core/ecma/operations/ecma-bigint.h",
+          "jerry-core/include/jerryscript-snapshot.h",
+          "jerry-core/parser/js/js-parser.c",
+          "jerry-core/vm/opcodes-ecma-bitwise.c",
+          "jerry-core/vm/opcodes.h",
+          "jerry-core/vm/vm.c",
+          "tests/jerry/es.next/bigint7.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 2,
+        "is_self_contained": false
+      },
+      "effort": {
+        "estimated_hours": 49.0,
+        "human_complexity_score": 48.5,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "vm",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "language_parser_complexity",
+        "virtual_machine_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "#4114 should land first"
+  }, {
+    "type": "pull_request",
+    "pr_number": 4114,
+    "title": "Fix evaluation order for binary operators",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4114",
+    "created_at": "2020-08-06T09:05:22Z",
+    "merged_at": "2020-08-07T12:32:46Z",
+    "merge_info": {
+      "merge_commit_sha": "f4f9cde3e70508c1fe8a34f3dec3782c4e6d095d",
+      "merge_commit_message": "Fix evaluation order for binary operators (#4114)\n\nFurthermore fix toBoolean for BigInts as well.\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/f4f9cde3e70508c1fe8a34f3dec3782c4e6d095d",
+      "first_parent": "cb1468298323f4373a02f651234aa6a1d28149c1",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "f4f9cde3e70508c1fe8a34f3dec3782c4e6d095d"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 209,
+        "deletions": 178,
+        "total_changes": 387,
+        "changed_files": 22,
+        "files_list": [
+          "jerry-core/ecma/base/ecma-helpers-number.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-array-prototype.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-date.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-global.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-helpers.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-string-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray.c",
+          "jerry-core/ecma/operations/ecma-bigint.c",
+          "jerry-core/ecma/operations/ecma-bigint.h",
+          "jerry-core/ecma/operations/ecma-conversion.c",
+          "jerry-core/ecma/operations/ecma-conversion.h",
+          "jerry-core/ecma/operations/ecma-dataview-object.c",
+          "jerry-core/ecma/operations/ecma-objects.c",
+          "jerry-core/ecma/operations/ecma-regexp-object.c",
+          "jerry-core/ecma/operations/ecma-try-catch-macro.h",
+          "jerry-core/ecma/operations/ecma-typedarray-object.c",
+          "jerry-core/vm/opcodes-ecma-arithmetics.c",
+          "jerry-core/vm/opcodes-ecma-bitwise.c",
+          "tests/jerry/es.next/arithmetics-3.js",
+          "tests/jerry/es.next/bigint4.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 3,
+        "is_self_contained": false
+      },
+      "effort": {
+        "estimated_hours": 28.0,
+        "human_complexity_score": 50.0,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "vm",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "virtual_machine_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "#4111 should land first"
+  },{
+    "type": "pull_request",
+    "pr_number": 4040,
+    "title": "Add TypedArray custom dispatcher",
+    "author": "Yuyupo",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4040",
+    "created_at": "2020-07-24T08:09:31Z",
+    "merged_at": "2020-09-08T08:05:16Z",
+    "merge_info": {
+      "merge_commit_sha": "c013fade26200181512ebb41fd668bfbec815f28",
+      "merge_commit_message": "Add TypedArray custom dispatcher (#4040)\n\nJerryScript-DCO-1.0-Signed-off-by: Daniella Barsony bella@inf.u-szeged.hu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/c013fade26200181512ebb41fd668bfbec815f28",
+      "first_parent": "9bffc981cd3471065c30b2f52b1cd347986cea3a",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Daniella Barsony",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "c013fade26200181512ebb41fd668bfbec815f28"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 421,
+        "deletions": 687,
+        "total_changes": 1108,
+        "changed_files": 6,
+        "files_list": [
+          "jerry-core/ecma/builtin-objects/ecma-builtin-intrinsic.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray-prototype.c",
+          "jerry-core/ecma/builtin-objects/typedarray/ecma-builtin-typedarray-prototype.inc.h",
+          "jerry-core/ecma/operations/ecma-typedarray-object.c",
+          "tests/jerry/es.next/typedarray-prototype-entries.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 14,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 2,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 68.0,
+        "human_complexity_score": 60.0,
+        "human_complexity_level": "difficult"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "js",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "JerryScript-DCO-1.0-Signed-off-by: Daniella Barsony bella@inf.u-szeged.hu"
+  }, {
+    "type": "pull_request",
+    "pr_number": 3923,
+    "title": "Implement yield* operator",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/3923",
+    "created_at": "2020-06-23T15:55:53Z",
+    "merged_at": "2020-06-25T15:11:17Z",
+    "merge_info": {
+      "merge_commit_sha": "f88489beef86c8e4142496bf5cbafe04c6dfd70a",
+      "merge_commit_message": "Implement yield* operator (#3923)\n\nMissing features:\r\n- caching next() method (this also true for normal generators)\r\n- automatic sync to async generator conversion\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/f88489beef86c8e4142496bf5cbafe04c6dfd70a",
+      "first_parent": "c12c60c550215997c8b9870117debcbcc7e38375",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "f88489beef86c8e4142496bf5cbafe04c6dfd70a"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 1252,
+        "deletions": 105,
+        "total_changes": 1357,
+        "changed_files": 28,
+        "files_list": [
+          "jerry-core/ecma/base/ecma-gc.c",
+          "jerry-core/ecma/base/ecma-globals.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-generator-prototype.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-intrinsic.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-promise.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-symbol.inc.h",
+          "jerry-core/ecma/operations/ecma-async-generator-object.c",
+          "jerry-core/ecma/operations/ecma-async-generator-object.h",
+          "jerry-core/ecma/operations/ecma-container-object.c",
+          "jerry-core/ecma/operations/ecma-iterator-object.c",
+          "jerry-core/ecma/operations/ecma-iterator-object.h",
+          "jerry-core/ecma/operations/ecma-jobqueue.c",
+          "jerry-core/ecma/operations/ecma-promise-object.c",
+          "jerry-core/ecma/operations/ecma-promise-object.h",
+          "jerry-core/lit/lit-magic-strings.h",
+          "jerry-core/lit/lit-magic-strings.inc.h",
+          "jerry-core/lit/lit-magic-strings.ini",
+          "jerry-core/parser/js/byte-code.c",
+          "jerry-core/parser/js/byte-code.h",
+          "jerry-core/parser/js/js-parser-expr.c",
+          "jerry-core/vm/opcodes.c",
+          "jerry-core/vm/opcodes.h",
+          "jerry-core/vm/vm-defines.h",
+          "jerry-core/vm/vm.c",
+          "jerry-core/vm/vm.h",
+          "tests/jerry/es.next/function-async-gen1.js",
+          "tests/jerry/es.next/function-async-gen2.js",
+          "tests/jerry/es.next/function-async-gen3.js"
+        ]
+      },
+      "collaboration": {
+        "comments": 1,
+        "review_comments": 5,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 3,
+        "is_self_contained": false
+      },
+      "effort": {
+        "estimated_hours": 60.0,
+        "human_complexity_score": 81.0,
+        "human_complexity_level": "very_difficult"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "memory",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "concurrency_complexity",
+        "language_parser_complexity",
+        "virtual_machine_complexity",
+        "memory_management_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "Missing features:\r\n- caching next() method (this also true for normal generators)\r\n- automatic sync to async generator conversion\r"
+  }, {
+    "type": "pull_request",
+    "pr_number": 3916,
+    "title": "Implement async generators.",
+    "author": "zherczeg",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/3916",
+    "created_at": "2020-06-19T06:50:35Z",
+    "merged_at": "2020-06-22T11:54:19Z",
+    "merge_info": {
+      "merge_commit_sha": "b2a610943067a751f3f3608ca0355b3ecf705588",
+      "merge_commit_message": "Implement async generators (#3916)\n\n\r\nJerryScript-DCO-1.0-Signed-off-by: Zoltan Herczeg zherczeg.u-szeged@partner.samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/b2a610943067a751f3f3608ca0355b3ecf705588",
+      "first_parent": "0f0041d720adfd83012e59435c2f1b555c1234d5",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Zoltan Herczeg",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "b2a610943067a751f3f3608ca0355b3ecf705588"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 1246,
+        "deletions": 49,
+        "total_changes": 1295,
+        "changed_files": 32,
+        "files_list": [
+          "jerry-core/ecma/base/ecma-gc.c",
+          "jerry-core/ecma/base/ecma-globals.h",
+          "jerry-core/ecma/base/ecma-helpers.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-async-generator-function.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-async-generator-function.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-async-generator-prototype.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-async-generator-prototype.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-async-generator.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-async-generator.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-generator-prototype.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtins.inc.h",
+          "jerry-core/ecma/operations/ecma-async-generator-object.c",
+          "jerry-core/ecma/operations/ecma-async-generator-object.h",
+          "jerry-core/ecma/operations/ecma-function-object.c",
+          "jerry-core/ecma/operations/ecma-function-object.h",
+          "jerry-core/ecma/operations/ecma-jobqueue.c",
+          "jerry-core/ecma/operations/ecma-jobqueue.h",
+          "jerry-core/ecma/operations/ecma-objects.c",
+          "jerry-core/include/jerryscript-snapshot.h",
+          "jerry-core/lit/lit-magic-strings.inc.h",
+          "jerry-core/lit/lit-magic-strings.ini",
+          "jerry-core/parser/js/byte-code.c",
+          "jerry-core/parser/js/byte-code.h",
+          "jerry-core/parser/js/js-parser-expr.c",
+          "jerry-core/parser/js/js-parser-internal.h",
+          "jerry-core/parser/js/js-parser.c",
+          "jerry-core/parser/js/js-scanner.c",
+          "jerry-core/vm/opcodes.c",
+          "jerry-core/vm/opcodes.h",
+          "jerry-core/vm/vm.c",
+          "jerry-core/vm/vm.h",
+          "tests/jerry/es.next/function-async-gen1.js"
+        ]
+      },
+      "collaboration": {
+        "comments": 2,
+        "review_comments": 19,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 1,
+        "is_self_contained": false
+      },
+      "effort": {
+        "estimated_hours": 117.6,
+        "human_complexity_score": 81.0,
+        "human_complexity_level": "very_difficult"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "memory",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "concurrency_complexity",
+        "language_parser_complexity",
+        "virtual_machine_complexity",
+        "memory_management_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "yield* is not supported yet"
+  }, {
+    "type": "pull_request",
+    "pr_number": 3617,
+    "title": "Implement missing Math logarithm functions from ES6",
+    "author": "rwalczyna",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/3617",
+    "created_at": "2020-03-16T13:49:54Z",
+    "merged_at": "2020-04-04T00:00:42Z",
+    "merge_info": {
+      "merge_commit_sha": "e470b13096dafc0e6c09e6bd699bf18754dca038",
+      "merge_commit_message": "Implement missing Math logarithm functions from ES6 (#3617)\n\nMath.log2, Math.log10, Math.log1p, Math.expm1\r\n\r\nC implementation ported from fdlibm\r\n\r\nPart of Issue #3568\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Rafal Walczyna r.walczyna@samsung.com",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/e470b13096dafc0e6c09e6bd699bf18754dca038",
+      "first_parent": "c74256ccbab5acb685778f05b5258398f08f3dec",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Rafal Walczyna",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "e470b13096dafc0e6c09e6bd699bf18754dca038"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 1124,
+        "deletions": 16,
+        "total_changes": 1140,
+        "changed_files": 13,
+        "files_list": [
+          "jerry-core/ecma/builtin-objects/ecma-builtin-math.c",
+          "jerry-libm/expm1.c",
+          "jerry-libm/include/math.h",
+          "jerry-libm/jerry-libm-internal.h",
+          "jerry-libm/log10.c",
+          "jerry-libm/log1p.c",
+          "jerry-libm/log2.c",
+          "tests/jerry/es2015/math-expm1.js",
+          "tests/jerry/es2015/math-log10.js",
+          "tests/jerry/es2015/math-log1p.js",
+          "tests/jerry/es2015/math-log2.js",
+          "tests/unit-libm/test-libm.inc.h",
+          "tools/unit-tests/gen-test-libm.c"
+        ]
+      },
+      "collaboration": {
+        "comments": 3,
+        "review_comments": 12,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 6,
+        "is_self_contained": false
+      },
+      "effort": {
+        "estimated_hours": 88.2,
+        "human_complexity_score": 70.5,
+        "human_complexity_level": "difficult"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "js",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "Math.log2, Math.log10, Math.log1p, Math.expm1\r\n\r\nC implementation ported from fdlibm\r\n\r\nPart of Issue #3568\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Rafal Walczyna r.walczyna@samsung.com"
+  },
+   {
+    "type": "pull_request",
+    "pr_number": 3576,
+    "title": "Implement Number.parseFloat, Number.parseInt",
+    "author": "orkvi",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/3576",
+    "created_at": "2020-02-21T11:48:27Z",
+    "merged_at": "2020-03-27T09:50:49Z",
+    "merge_info": {
+      "merge_commit_sha": "18a4cba06299e32fc718f85601185846b45f83ac",
+      "merge_commit_message": "Implement Number.parseFloat and Number.parseInt (#3576)\n\nThe Global object parseFloat and parseInt fuctions have been moved to the number helpers and intrinsic properties have been created the are used for both the Number and Global methods.\r\n\r\nJerryScript-DCO-1.0-Signed-off-by: Virag Orkenyi orkvi@inf.u-szeged.hu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/18a4cba06299e32fc718f85601185846b45f83ac",
+      "first_parent": "d539d30bf9838712473556baa0720698f01053df",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Virag Orkenyi",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "18a4cba06299e32fc718f85601185846b45f83ac"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 490,
+        "deletions": 379,
+        "total_changes": 869,
+        "changed_files": 9,
+        "files_list": [
+          "jerry-core/ecma/base/ecma-helpers-number.c",
+          "jerry-core/ecma/base/ecma-helpers.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-global.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-global.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-intrinsic.c",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-intrinsic.inc.h",
+          "jerry-core/ecma/builtin-objects/ecma-builtin-number.inc.h",
+          "jerry-core/lit/lit-magic-strings.inc.h",
+          "tests/jerry/es2015/number-methods.js"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 28,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 1,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 61.7,
+        "human_complexity_score": 57.5,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "js",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "…er.parseInt\r\n\r\nI copied Global object parseFloat, parseInt fuctions to the Number and Intrinsic objects,\r\nbecause in these two objects the functions work the same way.\r\n\r\nJerryScript-DCO-1.0-Signed-o"
+  },
+  ]
