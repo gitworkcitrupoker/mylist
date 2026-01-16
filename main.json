@@ -1,0 +1,76 @@
+[{
+    "type": "pull_request",
+    "pr_number": 4834,
+    "title": "Implement logical assignment operators",
+    "author": "rerobika",
+    "url": "https://github.com/jerryscript-project/jerryscript/pull/4834",
+    "created_at": "2021-11-24T11:36:26Z",
+    "merged_at": "2021-11-30T09:44:28Z",
+    "merge_info": {
+      "merge_commit_sha": "d69ac0e070a97babb4b8e4c116db765f47c3eb02",
+      "merge_commit_message": "Implement logical assignment operators (#4834)\n\nJerryScript-DCO-1.0-Signed-off-by: Robert Fancsik robert.fancsik@h-lab.eu",
+      "merge_commit_url": "https://github.com/jerryscript-project/jerryscript/commit/d69ac0e070a97babb4b8e4c116db765f47c3eb02",
+      "first_parent": "70e275e92f0511570d3d7fb1ea76006427dda781",
+      "second_parent": "",
+      "parent_count": 1,
+      "author": "Robert Fancsik",
+      "committer": "GitHub",
+      "pr_merge_commit_sha": "d69ac0e070a97babb4b8e4c116db765f47c3eb02"
+    },
+    "metrics": {
+      "code_changes": {
+        "additions": 656,
+        "deletions": 222,
+        "total_changes": 878,
+        "changed_files": 9,
+        "files_list": [
+          "jerry-core/parser/js/byte-code.c",
+          "jerry-core/parser/js/byte-code.h",
+          "jerry-core/parser/js/js-lexer.c",
+          "jerry-core/parser/js/js-lexer.h",
+          "jerry-core/parser/js/js-parser-expr.c",
+          "jerry-core/vm/vm.c",
+          "jerry-core/vm/vm.h",
+          "tests/jerry/es.next/logical-assignment.js",
+          "tests/test262-esnext-excludelist.xml"
+        ]
+      },
+      "collaboration": {
+        "comments": 0,
+        "review_comments": 0,
+        "commits": 1
+      },
+      "quality": {
+        "has_tests": true,
+        "test_files_count": 2,
+        "is_self_contained": true
+      },
+      "effort": {
+        "estimated_hours": 31.5,
+        "human_complexity_score": 58.0,
+        "human_complexity_level": "moderate"
+      }
+    },
+    "ai_difficulty_analysis": {
+      "difficulty_score": 100,
+      "difficulty_level": "very_difficult",
+      "primary_category": "vm",
+      "ai_assessment": {
+        "capability": "minimal_assistance",
+        "confidence_percentage": 10,
+        "can_fully_solve": false,
+        "can_partially_assist": false,
+        "needs_human_expert": true
+      },
+      "complexity_factors": [
+        "very_large_change",
+        "many_files",
+        "domain_complexity:js",
+        "language_parser_complexity",
+        "virtual_machine_complexity",
+        "javascript_spec_complexity",
+        "testing_required"
+      ]
+    },
+    "body_preview": "JerryScript-DCO-1.0-Signed-off-by: Robert Fancsik robert.fancsik@h-lab.eu\r"
+  },]
